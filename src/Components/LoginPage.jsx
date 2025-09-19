@@ -5,7 +5,7 @@ export default function LoginPage() {
     <div
       className="min-h-screen bg-cover bg-center bg-no-repeat flex items-center justify-center px-4 sm:px-6 md:px-12"
       style={{
-        backgroundImage: `url('Login.png')`,
+        
       }}
     >
       <div className="bg-green-100/50 p-6 sm:p-8 md:p-12 rounded-xl shadow-lg w-full max-w-sm sm:max-w-md md:max-w-lg backdrop-blur-sm">

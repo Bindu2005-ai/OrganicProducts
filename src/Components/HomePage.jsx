@@ -4,6 +4,7 @@ import Categories from './Categories';
 import Video from './video';
 import RegistrationPage from './RegistrationPage'
 
+
 import {Link} from 'react-router-dom'
 
 function ZoomIcon({ icon: Icon, name, zoomedIcon, onTouch }) {
@@ -104,8 +105,7 @@ export default function HomePage() {
       <main>
         <Categories />
         <Video />
-        <RegistrationPage/>
-        
+        <RegistrationPage/>      
       </main>
     </>
   );
