@@ -1,21 +1,20 @@
-import React from 'react';
-import HomePage from './Components/HomePage';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import LoginPage from './Components/LoginPage';
-import Register from './Components/Register';
-import RegistrationPage from './Components/RegistrationPage';
+import HomePage from "./Components/HomePage";
+import LoginPage from "./Components/LoginPage";
+import Register from "./Components/Register";
+import ProductDetails from "./Components/ProductDetails";
+import Menu from "./Components/Menu"; // ✅ Import your Menu.jsx
 
-const App = () => {
+export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/LoginPage" element={<LoginPage />} />
-        <Route path="/RegistrationPage" element={<RegistrationPage />} />
-        <Route path="/RegisterPage" element={<Register />} />
+        <Route path="/menu" element={<Menu />} /> {/* ✅ Add route for Menu.jsx */}
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/product" element={<ProductDetails />} />
       </Routes>
     </BrowserRouter>
   );
-};
-
-export default App;
+}

@@ -1,56 +1,62 @@
-import React from 'react';
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 
 export default function LoginPage() {
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+
+    const savedEmail = localStorage.getItem('userEmail');
+    const savedPassword = localStorage.getItem('userPassword');
+
+    if (email === savedEmail && password === savedPassword) {
+      localStorage.setItem('isLoggedIn', 'true');
+      setMessage('Login successful!');
+
+      setTimeout(() => {
+        navigate('/');
+      }, 1000);
+    } else {
+      setMessage('Incorrect email or password');
+    }
+  };
+
   return (
-    <div
-      className="min-h-screen bg-cover bg-center bg-no-repeat flex items-center justify-center px-4 sm:px-6 md:px-12"
-      style={{
-        
-      }}
-    >
-      <div className="bg-green-100/50 p-6 sm:p-8 md:p-12 rounded-xl shadow-lg w-full max-w-sm sm:max-w-md md:max-w-lg backdrop-blur-sm">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 text-center text-green-800">
-          Login to Organic Tattva
-        </h2>
+    <div className="min-h-screen flex items-center justify-center">
+      <form onSubmit={handleLogin} className="bg-white p-8 shadow rounded w-full max-w-md">
+        <h2 className="text-2xl font-bold mb-4">Login</h2>
 
-        <form className="space-y-5">
+        {message && <p className="mb-3 text-center">{message}</p>}
 
-          <div>
-            <label className="block text-sm sm:text-base md:text-lg text-gray-700 font-semibold mb-1">Email</label>
-            <input
-              type="email"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 transition"
-              placeholder="you@example.com"
-            />
-          </div>
+        <input
+          type="email"
+          placeholder="Email"
+          className="w-full border p-2 mb-3"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
+        <input
+          type="password"
+          placeholder="Password"
+          className="w-full border p-2 mb-4"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-          <div>
-            <label className="block text-sm sm:text-base md:text-lg text-gray-700 font-semibold mb-1">Password</label>
-            <input
-              type="password"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 transition"
-              placeholder="••••••••"
-            />
-          </div>
+        <button className="w-full bg-green-600 text-white py-2 rounded">
+          Login
+        </button>
 
-
-          <button
-            type="submit"
-            className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-300 text-lg"
-          >
-            Login
-          </button>
-        </form>
-
-
-        <p className="mt-6 text-sm sm:text-base text-center text-gray-700">
-          Don't have an account?{' '}
-          <a href="#" className="text-green-700 font-semibold hover:underline">
-            Register
-          </a>
+        <p className="mt-4 text-sm">
+          No account? <Link to="/register" className="text-green-700">Register</Link>
         </p>
-      </div>
+      </form>
     </div>
   );
 }
