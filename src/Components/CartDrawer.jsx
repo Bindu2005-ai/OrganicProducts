@@ -10,14 +10,10 @@ export default function CartDrawer({ isOpen, onClose }) {
           onClick={onClose}
         />
       )}
-
-      {/* DRAWER */}
       <div
-        className={`fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-50 transform transition-transform duration-300 ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-50 transform transition-transform duration-300 ${isOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
-        {/* HEADER */}
         <div className="flex items-center justify-between p-4 border-b">
           <h2 className="text-lg font-semibold">Your cart</h2>
           <button onClick={onClose}>

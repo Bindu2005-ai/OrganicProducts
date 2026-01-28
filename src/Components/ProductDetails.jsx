@@ -29,61 +29,71 @@ export default function ProductDetails() {
     },
   ];
 
-  // ======== Local state ========
-  const [selectedProductIndex, setSelectedProductIndex] = useState(0);
-  const product = products[selectedProductIndex];
-
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
-  const [quantity, setQuantity] = useState(1);
-  const [showMessage, setShowMessage] = useState(false);
-
   const sizes = [
     { label: "500 ml", price: 1099 },
     { label: "1000 ml", price: 2198 },
     { label: "1500 ml", price: 3297 },
   ];
 
-  // ======== Add to cart ========
+  const [selectedProductIndex, setSelectedProductIndex] = useState(0);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [prevImageIndex, setPrevImageIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
+  const [quantity, setQuantity] = useState(1);
+  const [showMessage, setShowMessage] = useState(false);
+
+  const product = products[selectedProductIndex];
+
+  const changeImage = (idx) => {
+    if (idx === selectedImageIndex) return;
+    setPrevImageIndex(selectedImageIndex);
+    setIsAnimating(true);
+    setTimeout(() => {
+      setSelectedImageIndex(idx);
+      setIsAnimating(false);
+    }, 300);
+  };
+
   const handleAddToCart = () => {
     setShowMessage(true);
     setTimeout(() => setShowMessage(false), 2000);
   };
 
-  // ======== Render stars ========
   const renderStars = () => {
     const stars = [];
-    const fullStars = Math.floor(product.rating || 0);
+    const fullStars = Math.floor(product.rating);
     const halfStar = product.rating % 1 >= 0.5;
 
     for (let i = 0; i < fullStars; i++) {
-      stars.push(<FaStar key={"full" + i} className="text-yellow-400" />);
+      stars.push(<FaStar key={i} className="text-yellow-400" />);
     }
     if (halfStar) stars.push(<FaStarHalfAlt key="half" className="text-yellow-400" />);
     while (stars.length < 5) {
-      stars.push(<FaRegStar key={"empty" + stars.length} className="text-gray-300" />);
+      stars.push(<FaRegStar key={stars.length} className="text-gray-300" />);
     }
     return stars;
   };
 
   return (
-    <div className="max-w-8xl mx-auto p-5 flex flex-col-white md:flex-row gap-10">
-      
-      {/* ======== Product Selection ======== */}
-      <div className="md:w-1/5 mb-6 md:mb-0 flex flex-col gap-3">
+    <div className="max-w-8xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-12">
+
+      {/* PRODUCT LIST */}
+      <div className="md:w-1/5 flex flex-col gap-3">
         {products.map((p, idx) => (
           <button
             key={idx}
             onClick={() => {
               setSelectedProductIndex(idx);
               setSelectedImageIndex(0);
+              setPrevImageIndex(0);
               setSelectedSizeIndex(0);
               setQuantity(1);
             }}
-            className={`px-4 py-2 rounded border ${
+            className={`px-4 py-3 rounded border text-left ${
               selectedProductIndex === idx
-                ? "bg-brown-700 text-white border-brown-700"
-                : "bg-gray-200 border-gray-300"
+                ? "bg-brown-700 text-white"
+                : "bg-gray-200"
             }`}
           >
             {p.name}
@@ -91,57 +101,69 @@ export default function ProductDetails() {
         ))}
       </div>
 
-      {/* ======== Images ======== */}
-      <div className="md:w-1/4 space-y-8">
-        <img
-          src={product.images[selectedImageIndex]}
-          alt={product.name}
-          className="w-full h-[400px] object-cover rounded-lg transition"
-        />
+      {/* BIG IMAGE SECTION */}
+      <div className="md:w-2/5">
+        <div className="relative w-full h-[520px] overflow-hidden rounded-xl">
 
-        <div className="flex gap-3 overflow-x-auto">
+          {/* Previous Image */}
+          {isAnimating && (
+            <img
+              src={product.images[prevImageIndex]}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 -translate-x-full"
+            />
+          )}
+
+          {/* Current Image */}
+          <img
+            src={product.images[selectedImageIndex]}
+            alt={product.name}
+            className={`absolute inset-0 w-full h-full object-cover transition-transform duration-300
+              ${isAnimating ? "translate-x-full" : "translate-x-0"}
+            `}
+          />
+        </div>
+
+        {/* THUMBNAILS */}
+        <div className="flex gap-4 mt-6">
           {product.images.map((img, idx) => (
             <img
               key={idx}
               src={img}
-              alt={`${product.name}-${idx + 1}`}
-              onClick={() => setSelectedImageIndex(idx)}
-              className={`w-20 h-20 object-cover rounded-lg cursor-pointer border-2 transition-all
-                ${
-                  idx === selectedImageIndex
-                    ? "border-green-700 blur-0 opacity-100"
-                    : "border-gray-300 blur-[1px] opacity-80 hover:blur-0 hover:opacity-100"
-                }
+              alt=""
+              onClick={() => changeImage(idx)}
+              className={`w-24 h-24 object-cover rounded-lg cursor-pointer border-2 transition
+                ${idx === selectedImageIndex ? "border-green-700" : "border-gray-300"}
               `}
             />
           ))}
         </div>
       </div>
 
-      {/* ======== Product Details ======== */}
+      {/* DETAILS */}
       <div className="md:w-2/5">
-        <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
+        <h1 className="text-4xl font-bold mb-3">{product.name}</h1>
 
-        <div className="flex items-center gap-2 mb-2">
+        <div className="flex items-center gap-2 mb-3">
           {renderStars()}
           <span className="text-sm text-gray-600">{product.rating} (200 Reviews)</span>
         </div>
 
-        <p className="text-xl font-semibold mb-4">
+        <p className="text-2xl font-semibold mb-5">
           ₹{sizes[selectedSizeIndex].price.toLocaleString()}
         </p>
 
-        <p className="mb-4">{product.description}</p>
+        <p className="mb-6 text-lg">{product.description}</p>
 
-        {/* Sizes */}
+        {/* SIZE */}
         <div className="mb-6">
           <h3 className="font-semibold mb-2">Size</h3>
-          <div className="flex gap-3 flex-wrap">
+          <div className="flex gap-3">
             {sizes.map((size, i) => (
               <button
                 key={i}
                 onClick={() => setSelectedSizeIndex(i)}
-                className={`px-4 py-2 border rounded ${
+                className={`px-5 py-3 border rounded ${
                   selectedSizeIndex === i
                     ? "bg-brown-700 text-white"
                     : "bg-gray-200"
@@ -153,43 +175,31 @@ export default function ProductDetails() {
           </div>
         </div>
 
-        {/* Quantity */}
+        {/* QUANTITY */}
         <div className="mb-6">
           <h3 className="font-semibold mb-2">Quantity</h3>
           <div className="inline-flex items-center border rounded">
-            <button
-              className="px-3"
-              onClick={() => setQuantity(q => Math.max(1, q - 1))}
-            >
-              −
-            </button>
-            <span className="px-6">{quantity}</span>
-            <button
-              className="px-3"
-              onClick={() => setQuantity(q => q + 1)}
-            >
-              +
-            </button>
+            <button className="px-4" onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
+            <span className="px-8">{quantity}</span>
+            <button className="px-4" onClick={() => setQuantity(q => q + 1)}>+</button>
           </div>
         </div>
 
-        {/* Buttons */}
-        <div className="flex gap-4">
+        {/* BUTTONS */}
+        <div className="flex gap-5">
           <button
             onClick={handleAddToCart}
-            className="flex-1 border border-brown-700 text-brown-700 py-3 rounded hover:bg-brown-50"
+            className="flex-1 border border-brown-700 text-brown-700 py-4 rounded hover:bg-brown-50"
           >
             Add to cart
           </button>
-
-          <button className="flex-1 bg-brown-700 text-white py-3 rounded hover:bg-brown-800">
+          <button className="flex-1 bg-brown-700 text-white py-4 rounded hover:bg-brown-800">
             Buy Now
           </button>
         </div>
 
-        {/* Add to Cart Message */}
         {showMessage && (
-          <p className="mt-4 text-green-700 font-semibold">
+          <p className="mt-5 text-green-700 font-semibold">
             ✅ {quantity} item(s) added to cart
           </p>
         )}

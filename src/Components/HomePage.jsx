@@ -5,9 +5,12 @@ import { Link } from 'react-router-dom';
 import Categories from './Categories';
 import Video from './Video';
 import CartDrawer from './CartDrawer';
-import BestSeller from './BestSeller';
+import Bestseller from './BestSeller';
 import WhyChooseOrganicTattva from './WhyChooseOrganicTattva';
 import DailyEssentialsCombos from './DailyEssentialsCombos';
+import CustomerSlider from './CustomerSlider';
+import Recipes from './Recipes';
+import Certifications from './Certifications';
 
 function ZoomIcon({ icon: Icon, name, zoomedIcon, onTouch }) {
   const isZoomed = zoomedIcon === name;
@@ -103,6 +106,9 @@ export default function HomePage() {
         <Bestseller />
         <WhyChooseOrganicTattva />
         <DailyEssentialsCombos />
+        <CustomerSlider/>
+        <Recipes/>
+        <Certifications/>
 
         <div className="text-center my-10">
           <Link
