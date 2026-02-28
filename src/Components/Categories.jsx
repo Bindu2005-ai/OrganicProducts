@@ -6,7 +6,7 @@ const categories = [
   { name: "Flours & Suji", icon: "🌾" },
   { name: "Rice & Rice Products", icon: "🍚" },
   { name: "Pulses & Dal", icon: "🥣" },
-  { name: "Oil & Ghee", icon: "🧴" }, // ✅ Oil & Ghee category
+  { name: "Oil & Ghee", icon: "🧴" }, 
   { name: "Salts, Sugar & Jaggery", icon: "🧂" },
   { name: "Spices & Masalas", icon: "🥄" },
   { name: "Dry Fruits & Nuts", icon: "🥜" },

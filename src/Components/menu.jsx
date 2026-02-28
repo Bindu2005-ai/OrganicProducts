@@ -1,13 +1,12 @@
 import React, { useState } from "react";
 import { useLocation,useNavigate } from "react-router-dom";
 
-export default function Menu() {
+export default function menu() {
   const { search } = useLocation();
   const navigate = useNavigate();
   const category = new URLSearchParams(search).get("category");
 
   const [cart, setCart] = useState([]);
-   // ⭐ Rating generator (3.5 – 4.9)
   const generateRating = (id) => {
     const ratings = [ 3.5, 3.8, 4.1, 4.3, 4.5, 4.6, 4.8,5.0];
     return ratings[id % ratings.length];
@@ -84,7 +83,7 @@ const products = [
   { id: 60, name: "Tulsi Masala Tea", price: "₹299", category: "Teas & Coffee", img: "https://organictattva.com/cdn/shop/files/Tulsi_Masala_Tea_20_TB_tillling_4.jpg?v=1765882510" }
 ].map(p => ({
     ...p,
-    rating: generateRating(p.id) // ⭐ rating added to ALL products
+    rating: generateRating(p.id)
   }));
 
   const filtered = category

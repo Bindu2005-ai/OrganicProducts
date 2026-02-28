@@ -26,7 +26,7 @@ export default function WhyChooseOrganicTattva() {
         Why Choose Organic Tattva
       </h2>
 
-      <div className="flex flex-wrap items-center justify-center gap-20">
+      <div className="flex flex-wrap items-center justify-center gap-10">
         {features.map((item, index) => (
           <div
             key={index}
@@ -41,7 +41,7 @@ export default function WhyChooseOrganicTattva() {
           </div>
         ))}
 
-        {/* Divider */}
+        
         <div className="hidden md:block w-px h-20 bg-black mx-4" />
 
         {/* Last Item */}

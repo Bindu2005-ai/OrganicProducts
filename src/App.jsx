@@ -1,11 +1,15 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import HomePage from "./Components/HomePage";
 import LoginPage from "./Components/LoginPage";
 import Register from "./Components/Register";
 import ProductDetails from "./Components/ProductDetails";
-import Menu from "./Components/Menu";
+import Menu from "./Components/menu";
 import Recipes from "./Components/Recipes";
-import RecipesPage from "./Components/RecipesPage";  // Make sure this file exists!
+import RecipesPage from "./Components/RecipesPage";
+import AdminDashboard from "./Components/AdminDashboard"; 
+import Dashboard from "./Components/Dashboard";
+import Orders from "./Components/Orders"; 
 
 export default function App() {
   return (
@@ -17,7 +21,11 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/product" element={<ProductDetails />} />
         <Route path="/recipes" element={<Recipes />} />
-        <Route path="/recipes/:id" element={<RecipesPage />} />
+        <Route path="/recipes/:id" element={<RecipesPage />} />      
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/dash" element={<Dashboard />} />
+        <Route path="/orders" element={<Orders />} />
+
       </Routes>
     </BrowserRouter>
   );

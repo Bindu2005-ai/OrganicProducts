@@ -10,7 +10,7 @@ export default function ProductDetails() {
       description: "Pure A2 desi cow ghee",
     },
     {
-      name: "Cold Pressed Mustard Oil",
+      name: "Cold Mustard Oil",
       images: ["mustard.png", "mustard1.png", "mustard2.png", "mustard3.png"],
       rating: 4.3,
       description: "Cold pressed mustard oil",
@@ -76,7 +76,7 @@ export default function ProductDetails() {
   };
 
   return (
-    <div className="max-w-8xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-12">
+    <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-12">
 
       {/* PRODUCT LIST */}
       <div className="md:w-1/5 flex flex-col gap-3">
@@ -103,7 +103,7 @@ export default function ProductDetails() {
 
       {/* BIG IMAGE SECTION */}
       <div className="md:w-2/5">
-        <div className="relative w-full h-[520px] overflow-hidden rounded-xl">
+        <div className="relative w-120 h-[420px] overflow-hidden rounded-xl">
 
           {/* Previous Image */}
           {isAnimating && (

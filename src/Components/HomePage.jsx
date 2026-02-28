@@ -1,4 +1,4 @@
-import { FaUser, FaHeart, FaShoppingCart, FaBars } from 'react-icons/fa';
+import { FaHeart, FaShoppingCart, FaBars } from 'react-icons/fa';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -11,6 +11,7 @@ import DailyEssentialsCombos from './DailyEssentialsCombos';
 import CustomerSlider from './CustomerSlider';
 import Recipes from './Recipes';
 import Certifications from './Certifications';
+
 
 function ZoomIcon({ icon: Icon, name, zoomedIcon, onTouch }) {
   const isZoomed = zoomedIcon === name;
@@ -38,11 +39,11 @@ export default function HomePage() {
 
   return (
     <>
-      {/* HEADER */}
+      {/* Header */}
       <header className="bg-white shadow-md px-4 py-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
-          {/* LOGO */}
+          {/* Logo */}
           <div className="flex items-center space-x-3">
             <img src="/logo.png" alt="Organic Tattva Logo" className="h-16" />
             <h1 className="text-xl sm:text-2xl font-bold text-brown-700">
@@ -50,24 +51,27 @@ export default function HomePage() {
             </h1>
           </div>
 
-          {/* SEARCH */}
-          <div className="w-full md:w-1/2">
-            <input
-              type="text"
-              placeholder="Search for products"
-              className="w-full px-4 py-2 border rounded-full focus:ring-2 focus:ring-green-400"
-            />
+          {/* Tagline */}
+          <div className="flex items-center space-x-3">
+            <h1 className="text-xl sm:text-2xl font-bold text-brown-700 text-shadow-amber-500">
+              "Organic the smart choice for a better tomorrow"
+            </h1>
           </div>
 
-          {/* ICONS */}
+          {/* Desktop Icons / Login Button */}
           <div className="flex items-center space-x-4 text-xl">
-            <div className="hidden md:flex space-x-4">
+            <div className="hidden md:flex items-center space-x-4">
+              {/* ✅ Login Button */}
               <Link to="/login">
-                <ZoomIcon icon={FaUser} name="user" zoomedIcon={zoomedIcon} onTouch={handleIconTouch} />
+                <button className="px-4 py-2 text-sm font-semibold text-white bg-green-600 rounded-md hover:bg-green-700 transition">
+                  Login
+                </button>
               </Link>
 
+              {/* Wishlist */}
               <ZoomIcon icon={FaHeart} name="heart" zoomedIcon={zoomedIcon} onTouch={handleIconTouch} />
 
+              {/* Cart */}
               <div
                 onClick={() => {
                   handleIconTouch('cart');
@@ -82,16 +86,21 @@ export default function HomePage() {
               </div>
             </div>
 
+            {/* Mobile Menu Button */}
             <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               <FaBars />
             </button>
           </div>
         </div>
 
-        {/* MOBILE MENU */}
+        {/* Mobile Menu */}
         {isMenuOpen && (
           <div className="mt-4 md:hidden flex flex-col gap-3">
-            <Link to="/login">Account</Link>
+            <Link to="/login">
+              <button className="px-4 py-2 text-sm font-semibold text-white bg-green-600 rounded-md hover:bg-green-700 transition">
+                Login
+              </button>
+            </Link>
             <span>Wishlist</span>
             <span onClick={() => setIsCartOpen(true)}>Cart</span>
             <Link to="/menu">Shop All Products</Link> {/* ✅ Mobile menu link to Menu.jsx */}
@@ -99,16 +108,16 @@ export default function HomePage() {
         )}
       </header>
 
-      {/* MAIN CONTENT */}
+      {/* Main Content */}
       <main className="px-4">
         <Categories />
         <Video />
         <Bestseller />
         <WhyChooseOrganicTattva />
         <DailyEssentialsCombos />
-        <CustomerSlider/>
-        <Recipes/>
-        <Certifications/>
+        <CustomerSlider />
+        <Recipes />
+        <Certifications />
 
         <div className="text-center my-10">
           <Link
@@ -120,7 +129,7 @@ export default function HomePage() {
         </div>
       </main>
 
-      {/* CART DRAWER */}
+      {/* Cart Drawer */}
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
     </>
   );

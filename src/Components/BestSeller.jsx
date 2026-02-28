@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 const products = [
   {
     id: 1,
-    name: "NATURAL TATTVA A2 Cow Ghee",
+    name: "NATURAL TATTVA Cow Ghee",
     price: "₹1,099.00",
     rating: 4.5,
     image: "ghee.png",
@@ -12,7 +12,7 @@ const products = [
   },
   {
     id: 2,
-    name: "Organic Cold Pressed Mustard Oil",
+    name: "Organic Pressed Mustard Oil",
     price: "₹349.00",
     rating: 4.6,
     image: "mustard.png",
@@ -51,7 +51,7 @@ export default function Bestseller() {
       </h2>
 
       {/* PRODUCTS GRID */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-9">
         {products.map((product) => (
           <div
             key={product.id}
@@ -62,7 +62,7 @@ export default function Bestseller() {
             <img
               src={product.image}
               alt={product.name}
-              className="w-full h-69 object-cover rounded-t-xl"
+              className="w-full h-50 object-cover rounded-t-xl"
             />
 
             {/* CONTENT */}

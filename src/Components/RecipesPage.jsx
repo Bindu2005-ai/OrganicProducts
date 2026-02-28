@@ -78,7 +78,7 @@ export default function RecipesPage() {
   return (
     <div>
       {/* Full-width Image */}
-      <div className="w-450 h-[800px] md:h-[800px] overflow-hidden">
+      <div className="w-320 h-[800px] md:h-[800px] overflow-hidden">
         <img
           src={selectedRecipe.image}
           alt={selectedRecipe.title}

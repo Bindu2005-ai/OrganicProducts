@@ -21,7 +21,7 @@ export default function CartDrawer({ isOpen, onClose }) {
           </button>
         </div>
 
-        {/* CONTENT */}
+        
         <div className="flex flex-col items-center justify-center text-center px-6 h-[80%]">
           <h3 className="text-lg font-semibold mb-2">
             Your cart is empty

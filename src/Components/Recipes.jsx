@@ -41,7 +41,7 @@ export default function Recipes() {
             <img
               src={recipe.img}
               alt={recipe.title}
-              className="w-full h-64 object-cover"
+              className="w-full h-69 object-cover"
             />
             <div className="p-6">
               <h2 className="text-xl font-semibold mb-1">
